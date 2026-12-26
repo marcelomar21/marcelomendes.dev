@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcelo Mendes · Agentes de IA em produção</title>
+<meta name="description" content="Marcelo Mendes coloca agentes de IA em produção, com produto, processo e gente junto. Diretor de IA e Produto na wehandle. Palestras, workshops e aconselhamento sobre engenharia agêntica.">
+<link rel="canonical" href="https://marcelomendes.dev/">
+<link rel="alternate" hreflang="pt-BR" href="https://marcelomendes.dev/">
+<link rel="alternate" hreflang="en" href="https://marcelomendes.dev/?lang=en">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marcelomendes.dev/">
+<meta property="og:title" content="Marcelo Mendes · Agentes de IA em produção">
+<meta property="og:description" content="Coloco agentes de IA em produção, com produto, processo e gente junto. Palestras, workshops e aconselhamento.">
+<meta property="og:image" content="https://marcelomendes.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071422">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Marcelo Mendes","url":"https://marcelomendes.dev/","jobTitle":"Diretor de IA e Produto","worksFor":{"@type":"Organization","name":"wehandle"},"address":{"@type":"PostalAddress","addressLocality":"Cabo Frio","addressRegion":"RJ","addressCountry":"BR"},"alumniOf":["UFRJ","FGV"],"sameAs":["https://www.linkedin.com/in/marcelo-mendes-8baa6611a","https://github.com/marcelomar21","https://x.com/MarcelooMendes"]}
+</script>
+<style>
+:root{
+  --night:#071422; --deep:#0C2036; --dusk:#16314D;
+  --amber:#F2A31B; --glow:#FFC55C; --ember:#DE6420; --rust:#A3460C;
+  --foam:#A9C6E3; --mist:#B9C6D6; --haze:#8299B2; --cream:#F1E4C3;
+  --paper:#F6F1E6; --sand:#EBE3D2; --white:#FCFAF4;
+  --ink:#0B1826; --graphite:#3A4451; --mut:#5A6471; --rule:#D3C9B4; --line-soft:#C9BDA4;
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --max:1240px; --pad:clamp(20px,4.5vw,56px);
+  --edge:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+svg{max-width:100%}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.022em;text-wrap:balance}
+h1 em,h2 em{font-style:italic;font-weight:400;letter-spacing:-.03em}
+html[data-lang="pt"] [lang="en"],html[data-lang="en"] [lang="pt"]{display:none!important}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;z-index:99}
+.skip:focus{left:12px;top:12px;background:var(--amber);color:var(--ink);padding:10px 14px;border-radius:999px}
+:focus-visible{outline:2px solid var(--focus,var(--amber));outline-offset:4px}
+.label{font:600 12px/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.lk{font-weight:600;text-decoration:underline;text-decoration-color:var(--line,var(--amber));text-decoration-thickness:1.5px;text-underline-offset:5px;transition:text-decoration-color .2s}
+.lk:hover{text-decoration-color:currentColor}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:600 16px/1 var(--sans);text-decoration:none;padding:18px 26px;border-radius:999px;border:1.5px solid transparent;transition:transform .2s,background-color .2s,border-color .2s}
+.btn i{font-style:normal;transition:transform .2s}
+.btn:hover i{transform:translateX(3px)}
+.btn.sun{background:var(--amber);color:var(--ink)}
+.btn.sun:hover{background:var(--glow)}
+.btn.ghost{border-color:rgba(255,255,255,.42);color:#fff}
+.btn.ghost:hover{border-color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--dusk)}
+
+/* topo */
+.top{position:absolute;inset:0 0 auto;z-index:10;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:28px;height:84px}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font:400 21px/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:26px;height:26px;flex:none}
+.nav{display:flex;align-items:center;gap:26px;margin-left:auto;font:500 14.5px/1 var(--sans)}
+.nav a{text-decoration:none;color:var(--mist);padding:8px 0;transition:color .2s}
+.nav a:hover{color:#fff}
+.nav a.out{color:var(--amber);border:1.5px solid rgba(242,163,27,.55);padding:9px 14px;border-radius:999px}
+.nav a.out:hover{border-color:var(--amber);color:var(--glow)}
+.langs{display:flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.26);border-radius:999px}
+.langs button{all:unset;cursor:pointer;font:600 12px/1 var(--sans);letter-spacing:.08em;padding:8px 11px;border-radius:999px;color:var(--mist)}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.langs button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* abertura: quem é e o que faz */
+.open{position:relative;background:var(--night);color:#fff;overflow:hidden}
+.open::before{content:"";position:absolute;right:-14%;top:-46%;width:min(1100px,96vw);aspect-ratio:1;background:radial-gradient(closest-side,rgba(22,49,77,.9),rgba(22,49,77,0));pointer-events:none}
+.open .wrap{position:relative;padding-top:clamp(112px,11vw,164px);padding-bottom:clamp(60px,6vw,88px)}
+.hero h1{font-size:clamp(64px,13vw,190px);line-height:.9;letter-spacing:-.035em;white-space:nowrap}
+.hero h1 em{color:var(--amber)}
+.say{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px 72px;align-items:end;margin-top:clamp(28px,3.4vw,50px)}
+.claim{font:400 clamp(29px,3.3vw,48px)/1.08 var(--serif);letter-spacing:-.022em;text-wrap:balance}
+.sub{font-size:clamp(18px,1.55vw,21px);line-height:1.5;color:var(--mist);max-width:31em;margin-top:16px}
+.cred{display:flex;align-items:center;gap:14px;font:600 16px/1.35 var(--sans);color:#fff}
+.cred::before{content:"";flex:none;width:28px;height:2px;background:var(--amber)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.aij-line{margin-top:30px;font-size:15.5px;color:var(--mist)}
+.aij-line a{color:#fff;white-space:nowrap}
+.way{position:relative;margin:clamp(52px,6.4vw,92px) 0 0}
+.way figcaption{color:var(--haze);margin-bottom:24px}
+.way ol{position:relative;display:flex;justify-content:space-between;list-style:none;margin:0;padding:0}
+.way ol::before{content:"";position:absolute;left:0;right:calc(var(--edge) * -1);top:6px;height:2px;background:linear-gradient(90deg,rgba(169,198,227,.6) 0,rgba(169,198,227,.6) 62%,var(--amber) calc(100% - var(--edge) - 24px),rgba(242,163,27,0) 100%);transform-origin:left;animation:draw 1.7s .15s cubic-bezier(.6,0,.2,1) both}
+.way li{position:relative;padding-top:30px;font:400 clamp(15px,2.1vw,30px)/1.1 var(--serif);letter-spacing:-.015em;animation:pop .55s both;animation-delay:calc(.25s + var(--i) * .3s)}
+.way li::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--night);border:2px solid var(--foam)}
+.way li.now{font-style:italic;color:var(--amber)}
+.way li.now::before{top:-6px;width:26px;height:26px;border:0;background:var(--amber)}
+.way li.now::after{content:"";position:absolute;left:0;top:-6px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--amber);animation:halo 3.2s 2s ease-out infinite}
+.way small{display:block;margin-top:7px;font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+
+/* quem sou: trajetória e jeito de trabalhar */
+.me-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 72px;align-items:start}
+.me-top .label{grid-column:1/-1;color:var(--mut)}
+.me-top h2{font-size:clamp(40px,5.2vw,76px);line-height:.98}
+.me-top h2 em,.how h3 em,.wh h2 em{color:var(--rust);font-style:italic}
+.me-bio{padding-top:.5em}
+.me-bio p{font-size:clamp(18px,1.5vw,20px);line-height:1.55;color:var(--graphite);max-width:30em}
+.me-bio p:first-child{color:var(--ink)}
+.me-bio p+p{margin-top:18px}
+.how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:32px 72px;margin-top:clamp(64px,8vw,112px);padding-top:38px;border-top:2px solid var(--ink)}
+.how-head{position:sticky;top:32px;align-self:start}
+.how h3{font-size:clamp(34px,4vw,56px);line-height:1}
+.how-head p{margin:18px 0 16px;color:var(--graphite);max-width:19em}
+.how-head .lk{font-size:16px}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{padding:30px 0 32px;border-bottom:1px solid var(--rule)}
+.rules li:first-child{padding-top:4px}
+.rules li:last-child{border-bottom:0;padding-bottom:0}
+.rules h4{margin:0;font:400 clamp(26px,2.9vw,40px)/1.08 var(--serif);letter-spacing:-.022em;text-wrap:balance}
+.rules p{margin-top:12px;font-size:18px;color:var(--graphite);max-width:32em}
+
+/* wehandle: o papel dele, o que a empresa faz e a escala */
+.wh{padding:clamp(68px,7.4vw,108px) 0}
+.wh .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px 72px;align-items:start}
+.wh .label{grid-column:1/-1;color:var(--mut)}
+.wh h2{font-size:clamp(34px,3.8vw,56px);line-height:1.02}
+.wh-txt p{margin-top:20px;font-size:18px;color:var(--graphite);max-width:27em}
+.wh-txt b{font-weight:600;color:var(--ink);white-space:nowrap}
+.scale{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:2px solid var(--ink)}
+.scale>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:20px 16px 22px 0;border-bottom:1px solid var(--line-soft)}
+.scale>div:nth-child(even){padding-left:24px;border-left:1px solid var(--line-soft)}
+.scale dd{margin:0;font:400 clamp(30px,3.3vw,46px)/1 var(--serif);letter-spacing:-.035em;white-space:nowrap}
+.scale dd i{font-style:normal;color:var(--rust)}
+.scale dt{margin-top:9px;font-size:15px;line-height:1.35;color:var(--graphite)}
+.srcs{margin-top:16px;font-size:14px;line-height:1.6;color:var(--graphite)}
+.srcs a{color:var(--ink);white-space:nowrap}
+
+/* laboratório pessoal: a arquitetura, com o mostrador acompanhando */
+.stage{background:var(--night);color:#fff;position:relative;overflow-x:clip}
+.stage .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(40px,5vw,72px);padding-top:clamp(96px,10vw,140px);padding-bottom:190px}
+
+.piece{position:sticky;top:clamp(20px,calc(50vh - 330px),104px);margin:0 0 0 auto;max-width:440px}
+.piece::before{content:"";position:absolute;inset:-12% -8% 8%;background:radial-gradient(closest-side,rgba(22,49,77,.9),rgba(22,49,77,0));pointer-events:none}
+.dial{position:relative;display:block;width:100%;height:auto;overflow:visible}
+.dial .l{transition:opacity .7s ease}
+.d-night{fill:#020912;opacity:.62}
+.d-horizon{stroke:var(--haze);stroke-width:1;stroke-dasharray:2 7;opacity:.7}
+.tk{fill:none;stroke:var(--haze)}
+.tk-q{stroke-width:4;opacity:.5}
+.tk-h{stroke-width:10;opacity:.9}
+.tk-m{stroke-width:16;stroke:#fff}
+.hrs text{font:600 13px var(--sans);letter-spacing:.08em;fill:var(--haze);text-anchor:middle}
+.trk{fill:none;stroke:var(--foam);stroke-width:1;opacity:.13}
+.arc{fill:none;stroke:var(--foam);stroke-width:3.4;stroke-linecap:round}
+.orb{animation:spin var(--t) linear infinite}
+.orb.rev{animation-direction:reverse}
+.thr{stroke:var(--foam);stroke-width:1;opacity:.2}
+.head{fill:#fff}
+.msg{fill:var(--cream);animation:flow var(--d) linear infinite;animation-delay:calc(var(--d) * -.4)}
+.msg.out{fill:#fff;animation-direction:reverse}
+.ring{fill:none;stroke:var(--cream)}
+.grow{fill:none;stroke:var(--cream);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;animation:grow 16s ease-in-out infinite}
+.seed{fill:var(--cream)}
+.dec line{stroke:var(--amber);stroke-width:1.6}
+.dec circle,.dec rect{fill:var(--amber)}
+.dec rect{animation:call 6s ease-in-out infinite}
+.dec:nth-child(2) rect{animation-delay:-1.5s}.dec:nth-child(3) rect{animation-delay:-3s}.dec:nth-child(4) rect{animation-delay:-4.5s}
+.hand{display:none}
+.has-clock .hand{display:block}
+.hand .sun{fill:#FFF6DF}
+.hand .halo{fill:none;stroke:#FFF6DF;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:halo 3.2s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flow{0%{transform:translateX(var(--r));opacity:0}12%,88%{opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes grow{0%{stroke-dashoffset:100;opacity:1}75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes call{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes halo{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.stage[data-focus="ag"] :is(.l-mem,.l-pp),
+.stage[data-focus="mem"] :is(.l-ag,.l-pp),
+.stage[data-focus="pp"] :is(.l-ag,.l-mem){opacity:.13}
+.piece figcaption{position:relative;margin-top:26px}
+.read{font-size:15px;line-height:1.5;color:var(--mist);margin-bottom:14px}
+.live{display:flex;align-items:baseline;gap:10px;font-size:15.5px;color:var(--mist)}
+.live b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.live .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--amber);transform:translateY(-1px);animation:call 2.4s ease-in-out infinite}
+.key{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.14);font:600 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.key li{display:flex;align-items:center;gap:8px}
+.key svg{transition:opacity .5s}
+.key svg{width:20px;height:20px}
+.stage[data-focus="ag"] .key li:not(.k-ag) svg,.stage[data-focus="mem"] .key li:not(.k-mem) svg,.stage[data-focus="pp"] .key li:not(.k-pp) svg{opacity:.3}
+.stage[data-focus="ag"] .k-ag,.stage[data-focus="mem"] .k-mem,.stage[data-focus="pp"] .k-pp{color:#fff}
+
+.arch{display:contents}
+.arch>*{grid-column:1}
+.arch>.dialcol{grid-column:2;grid-row:1/span 8}
+.arch>.label{color:var(--haze)}
+.arch h2{font-size:clamp(38px,5vw,72px);line-height:1;margin:20px 0 0;max-width:9em}
+.lede{font-size:clamp(18px,1.55vw,21px);line-height:1.5;color:var(--mist);max-width:27em;margin:26px 0 52px;align-self:start}
+.arch h2 em{color:var(--amber)}
+.beat{position:relative;padding:46px 0 50px;border-top:1px solid rgba(255,255,255,.14)}
+.beat::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .7s ease}
+.beat.on::before{transform:scaleX(1)}
+.who{display:flex;align-items:center;gap:12px;color:var(--mist);margin-bottom:18px}
+.who svg{width:34px;height:34px;flex:none}
+.beat h3{font-size:clamp(30px,3.3vw,46px);line-height:1.04}
+.beat p:last-child{font-size:18.5px;color:var(--mist);max-width:29em;margin-top:16px}
+.made{padding:40px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.made .label{color:var(--haze)}
+.made p:not(.label),.made ul{font-size:17.5px;color:var(--mist);max-width:31em}
+.made .app{margin-top:16px}
+.made .play{margin-top:22px}
+.made ul{list-style:none;margin:10px 0 0;padding:0}
+.made li+li{margin-top:8px}
+.made li a{margin-right:.5em}
+.made a{color:#fff;white-space:nowrap}
+
+/* dois caminhos */
+.doors{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.doors::before{content:"";position:absolute;left:calc(var(--edge) + 6%);top:-118px;width:236px;height:118px;border-radius:236px 236px 0 0;background:var(--amber)}
+.door{display:flex;flex-direction:column;align-items:flex-start}
+.door.aij{--focus:var(--ink);background:var(--amber);color:var(--ink);padding:104px 64px 112px var(--edge)}
+.door.me{background:var(--deep);color:#fff;padding:104px var(--edge) 112px 56px}
+.door .label{margin-bottom:26px}
+.door.me .label{color:var(--haze)}
+.door.aij h2{font-size:clamp(38px,5vw,72px);line-height:1;max-width:11em}
+.door.me h2{font-size:clamp(30px,3vw,42px);line-height:1.06}
+.door p:not(.label){font-size:19px;line-height:1.5;margin:24px 0 38px;max-width:27em}
+.door.me p:not(.label){color:var(--mist);font-size:17.5px}
+.door.aij .btn{font-size:19px;padding:23px 32px}
+
+/* seções claras */
+.day{background:var(--paper);--focus:var(--ink);--line:var(--rust)}
+.sand{background:var(--sand);--focus:var(--ink);--line:var(--rust)}
+.sec{padding:clamp(84px,9vw,132px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22em);gap:24px 48px;align-items:end;margin-bottom:clamp(44px,5vw,68px)}
+.head .label{grid-column:1/-1;color:var(--mut)}
+.head h2{font-size:clamp(40px,5.6vw,80px);line-height:.98}
+.head h2 em{color:var(--rust)}
+.head p:last-child{font-size:18px;color:var(--graphite);padding-bottom:.5em}
+
+/* serviços */
+.menu{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.menu li{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,.85fr);gap:20px 48px;padding:38px 0 40px;border-bottom:1px solid var(--rule)}
+.menu .label{color:var(--mut);margin-bottom:12px}
+.menu h3{font-size:clamp(28px,2.7vw,38px);line-height:1.05}
+.menu .what{color:var(--graphite)}
+.menu .lk{display:inline-block;margin-top:16px;font-size:16px}
+.price{text-align:right}
+.price b{display:block;font:400 clamp(30px,2.9vw,40px)/1 var(--serif);letter-spacing:-.025em;white-space:nowrap}
+.price b.free{font-style:italic;color:var(--rust)}
+.price .sep{color:var(--mut);font-weight:300}
+.price b small{font:500 16px/1 var(--sans);letter-spacing:0;color:var(--mut)}
+.price>span{display:block;margin-top:12px;font-size:14.5px;line-height:1.45;color:var(--mut)}
+.after{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;margin-top:30px;font-size:15px;color:var(--mut)}
+.after p:first-child{color:var(--ink);font-size:17px}
+
+/* palestras */
+.posters{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}
+.poster{display:flex;flex-direction:column;padding:clamp(28px,3.4vw,48px);border-radius:3px}
+.poster .label{margin-bottom:34px}
+.poster h3{line-height:1.03;margin-top:38px}
+.poster .what{margin-top:16px;max-width:27em}
+.poster .foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:36px;padding-top:22px;border-top:1px solid;font-size:15px}
+.poster .foot .lk{margin-left:auto}
+.chip{font:600 11.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;border:1px solid;border-radius:999px;padding:7px 11px}
+.poster.a{background:var(--night);color:#fff;--focus:var(--amber);--line:var(--amber)}
+.poster.a .label{color:var(--amber)}
+.poster.a h3{font-size:clamp(34px,4.2vw,60px)}
+.poster.a .what{color:var(--mist);font-size:18px}
+.poster.a .foot{border-color:rgba(255,255,255,.18);color:var(--mist)}
+.poster.a .foot .lk{color:#fff}
+.poster.b{background:var(--white);border:1.5px solid var(--ink);margin-top:88px}
+.poster.b .label{color:var(--rust)}
+.poster.b h3{font-size:clamp(28px,2.9vw,40px)}
+.poster.b .what{color:var(--graphite)}
+.poster.b .foot{border-color:var(--rule);color:var(--mut)}
+.stairs,.flow{display:block;width:100%;height:auto}
+.caps{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:13.5px}
+.poster.a .caps{color:var(--haze)}
+.poster.a .caps span:last-child{color:var(--amber);text-align:right}
+.poster.b .caps{color:var(--mut)}
+.poster.b .caps span:last-child{color:var(--rust);text-align:right}
+.or{position:absolute;left:calc((100% - 28px) * 7 / 12 + 14px);top:50%;transform:translate(-50%,-50%);z-index:1;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--amber);color:var(--ink);font:italic 400 27px/1 var(--serif);box-shadow:0 0 0 8px var(--sand)}
+.invite{margin-top:48px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;font-size:18px;color:var(--graphite)}
+
+/* meio-sol que fecha as palestras */
+.path{position:relative;padding-bottom:clamp(150px,15vw,210px)}
+.path::after{content:"";position:absolute;right:calc(var(--edge) + 4%);bottom:0;width:196px;height:98px;border-radius:196px 196px 0 0;background:var(--ember)}
+
+/* contato */
+.contact{position:relative;overflow:hidden;background:var(--night);color:#fff;padding:clamp(96px,11vw,160px) 0 clamp(84px,9vw,128px)}
+.contact::after{content:"";position:absolute;right:-190px;bottom:-250px;width:640px;height:640px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(169,198,227,.2) 0 1px,transparent 1px 27px);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%);pointer-events:none}
+.contact .wrap{position:relative;z-index:1}
+.contact .label{color:var(--haze)}
+.contact h2{font-size:clamp(40px,6.2vw,92px);line-height:.98;margin-top:22px;max-width:11.5em}
+.contact h2 em{color:var(--amber)}
+.contact .sub{max-width:30em}
+footer{background:var(--night);color:var(--mist);border-top:1px solid rgba(255,255,255,.14);padding:30px 0 36px;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 24px;margin-left:auto;font-weight:500}
+footer a{text-decoration:none;transition:color .2s}
+footer a:hover{color:#fff}
+footer a.out{color:var(--amber)}
+
+@media (max-width:1040px){
+  .nav a:not(.out){display:none}
+  .say,.me-top,.how,.wh .wrap{grid-template-columns:1fr}
+  .me-bio{padding-top:0}
+  .how-head{position:static}
+  .stage .wrap{display:block;padding-top:88px;padding-bottom:150px}
+  .dialcol{padding:0 0 56px}
+  .piece{position:relative;top:auto;max-width:460px;margin:0 auto}
+  .piece::before{inset:-6% 0 8%}
+  .doors{grid-template-columns:1fr}
+  .doors::before{left:var(--pad);top:-80px;width:160px;height:80px}
+  .door.aij{padding:84px var(--pad) 76px}
+  .door.me{padding:64px var(--pad) 72px}
+  .door.me .btn{margin-top:0}
+  .head{grid-template-columns:1fr}
+  .menu li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .menu li>:first-child{grid-column:1/-1}
+  .posters{grid-template-columns:1fr;gap:0}
+  .poster.b{margin-top:0}
+  .or{position:relative;left:auto;top:auto;transform:none;margin:-24px auto;width:64px;height:64px;font-size:23px}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .top .wrap{height:68px;gap:12px}
+  .nav{display:none}
+  .langs{margin-left:auto}
+  .open .wrap{padding-top:100px}
+  .hero h1{font-size:clamp(60px,25vw,108px);white-space:normal}
+  .hero h1 em{display:block}
+  .say{gap:26px}
+  .way li{padding-top:26px}
+  .way li.now::before,.way li.now::after{width:22px;height:22px;top:-4px}
+  .scale>div{padding-right:10px}
+  .scale>div:nth-child(even){padding-left:14px}
+  .cta .btn{width:100%;justify-content:center}
+  .cta .wide{display:none}
+  .menu li{grid-template-columns:1fr;padding:30px 0 32px}
+  .price{text-align:left}
+  .poster .foot .lk{margin-left:0}
+  .path::after{width:140px;height:70px}
+  .contact::after{right:-330px;bottom:-360px}
+  .door .btn,.invite .btn{width:100%;justify-content:center}
+  .door.aij .btn{font-size:17px;padding:21px 20px}
+  footer nav{margin-left:0;width:100%}
+}
+@media (max-width:360px){.way li{font-size:13px}}
+@media (max-height:740px) and (min-width:1041px){.piece{max-width:380px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .grow{stroke-dashoffset:0}
+}
+@media print{.top,.piece figcaption{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo"><span lang="pt">Pular para o conteúdo</span><span lang="en">Skip to content</span></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="g-mark" viewBox="-32 -32 64 64">
+    <circle r="23" fill="none" stroke="#A9C6E3" stroke-width="5.5" stroke-linecap="round" pathLength="360" stroke-dasharray="150 44 106 60" transform="rotate(-24)"/>
+    <circle r="8.5" fill="#F1E4C3"/>
+    <rect x="15" y="-29" width="12" height="12" transform="rotate(45 21 -23)" fill="#F2A31B"/>
+  </symbol>
+  <symbol id="g-ag" viewBox="-24 -24 48 48">
+    <circle r="20" fill="none" stroke="#A9C6E3" stroke-width="3" stroke-linecap="round" pathLength="360" stroke-dasharray="130 40 70 120"/>
+    <circle r="11" fill="none" stroke="#A9C6E3" stroke-width="3" stroke-linecap="round" pathLength="360" stroke-dasharray="80 60 170 50" opacity=".6"/>
+    <circle cx="20" r="3.6" fill="#fff"/>
+  </symbol>
+  <symbol id="g-mem" viewBox="-24 -24 48 48">
+    <circle r="21" fill="none" stroke="#F1E4C3" stroke-width="2"/>
+    <circle r="14.5" fill="none" stroke="#F1E4C3" stroke-width="1.2" opacity=".75"/>
+    <circle r="8.5" fill="none" stroke="#F1E4C3" stroke-width="2"/>
+    <circle r="3" fill="#F1E4C3"/>
+  </symbol>
+  <symbol id="g-pp" viewBox="-24 -24 48 48">
+    <path d="M0 2V22" stroke="#F2A31B" stroke-width="2.4"/>
+    <rect x="-9" y="-19" width="18" height="18" transform="rotate(45 0 -10)" fill="#F2A31B"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Marcelo Mendes"><svg aria-hidden="true"><use href="#g-mark"/></svg></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#sobre"><span lang="pt">Quem sou</span><span lang="en">About</span></a>
+      <a href="#wehandle">wehandle</a>
+      <a href="#laboratorio"><span lang="pt">Laboratório</span><span lang="en">Lab</span></a>
+      <a href="#servicos"><span lang="pt">Serviços</span><span lang="en">Services</span></a>
+      <a href="#palestras"><span lang="pt">Palestras</span><span lang="en">Talks</span></a>
+      <a href="#contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
+      <a class="out" href="https://aijourney.agency" target="_blank" rel="noopener">AI Journey ↗</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="pt" aria-pressed="true">PT</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<div class="open" id="topo">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Marcelo <em>Mendes</em></h1>
+      <div class="say">
+        <div>
+          <p class="claim">
+            <span lang="pt">Coloco agentes de IA em produção.</span>
+            <span lang="en">I put AI agents into production.</span>
+          </p>
+          <p class="sub">
+            <span lang="pt">Com produto, processo e gente junto.</span>
+            <span lang="en">Alongside product, process and people.</span>
+          </p>
+        </div>
+        <div>
+          <p class="cred">
+            <span lang="pt">Diretor de IA e Produto na wehandle</span>
+            <span lang="en">Director of AI &amp; Product at wehandle</span>
+          </p>
+          <div class="cta">
+            <a class="btn sun" href="https://www.linkedin.com/in/marcelo-mendes-8baa6611a" target="_blank" rel="noopener me">
+              <span lang="pt">Fale comigo no LinkedIn</span><span lang="en">Message me on LinkedIn</span> <i aria-hidden="true">→</i>
+            </a>
+            <a class="btn ghost wide" href="#sobre">
+              <span lang="pt">Quem sou</span><span lang="en">About me</span> <i aria-hidden="true">↓</i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figure class="way">
+      <figcaption class="label"><span lang="pt">Meu caminho até aqui</span><span lang="en">My path so far</span></figcaption>
+      <ol>
+        <li style="--i:0"><span lang="pt">Economia</span><span lang="en">Economics</span></li>
+        <li style="--i:1"><span lang="pt">Saúde</span><span lang="en">Healthcare</span></li>
+        <li style="--i:2"><span lang="pt">Dados</span><span lang="en">Data</span></li>
+        <li style="--i:3"><span lang="pt">Produto</span><span lang="en">Product</span></li>
+        <li class="now" style="--i:4"><span lang="pt">IA</span><span lang="en">AI</span> <small><span lang="pt">hoje</span><span lang="en">now</span></small></li>
+      </ol>
+    </figure>
+  </div>
+</div>
+
+<section class="sec day" id="sobre">
+  <div class="wrap">
+    <div class="me-top">
+      <p class="label"><span lang="pt">Quem sou</span><span lang="en">About me</span></p>
+      <h2><span lang="pt">Economista. Cheguei à IA pelo <em>produto.</em></span><span lang="en">An economist who came to AI through <em>product.</em></span></h2>
+      <div class="me-bio">
+        <p>
+          <span lang="pt">Estudei Economia na UFRJ, com mobilidade na Universidade do Porto, e fiz MBA na FGV. Comecei em saúde, na PEBMED/Whitebook (Afya), passei por dados e por gestão de produtos digitais. Hoje dirijo IA e Produto na wehandle.</span>
+          <span lang="en">I studied Economics at UFRJ, with an exchange at the University of Porto, and did an MBA at FGV. I started in healthcare, at PEBMED/Whitebook (Afya), then moved through data and digital product management. Today I lead AI and Product at wehandle.</span>
+        </p>
+        <p>
+          <span lang="pt">Entendo o problema do negócio antes da tecnologia, meço o que entrego e só chamo de pronto o que está rodando.</span>
+          <span lang="en">I understand the business problem before the technology, measure what I ship and only call it done once it is running.</span>
+        </p>
+        <p>
+          <span lang="pt">Moro em Cabo Frio, no litoral do Rio de Janeiro, e sigo nômade de espírito: trabalho com times no Brasil e na Europa.</span>
+          <span lang="en">I live in Cabo Frio, on the coast of Rio de Janeiro, and remain a nomad at heart: I work with teams in Brazil and Europe.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="how" id="como">
+      <div class="how-head">
+        <h3><span lang="pt">Como eu <em>trabalho.</em></span><span lang="en">How I <em>work.</em></span></h3>
+        <p>
+          <span lang="pt">Quatro princípios que apresento nas minhas palestras.</span>
+          <span lang="en">Four principles I present in my talks.</span>
+        </p>
+        <a class="lk" href="#palestras"><span lang="pt">Ver as palestras ↓</span><span lang="en">See the talks ↓</span></a>
+      </div>
+      <ul class="rules">
+        <li>
+          <h4><span lang="pt">O modelo não é o segredo.</span><span lang="en">The model is not the secret.</span></h4>
+          <p><span lang="pt">Todo mundo tem o mesmo modelo. A diferença entre demo e produção é a engenharia ao redor.</span><span lang="en">Everyone has the same model. The difference between demo and production is the engineering around it.</span></p>
+        </li>
+        <li>
+          <h4><span lang="pt">Especificação antes do código.</span><span lang="en">Spec before code.</span></h4>
+          <p><span lang="pt">Requisito, arquitetura e critérios de aceitação ficam escritos antes de o agente implementar.</span><span lang="en">Requirements, architecture and acceptance criteria are written down before the agent implements.</span></p>
+        </li>
+        <li>
+          <h4><span lang="pt">Cada erro vira regra.</span><span lang="en">Every mistake becomes a rule.</span></h4>
+          <p><span lang="pt">A lição fica escrita, e amanhã começa mais fácil que hoje.</span><span lang="en">The lesson gets written down, and tomorrow starts easier than today.</span></p>
+        </li>
+        <li>
+          <h4><span lang="pt">O agente dirige. O ambiente avisa, freia e mede.</span><span lang="en">The agent drives. The environment warns, brakes and measures.</span></h4>
+          <p><span lang="pt">Limites, testes e custo medido. Gente aprova os marcos e decide o escopo.</span><span lang="en">Limits, tests and measured cost. People approve the milestones and decide the scope.</span></p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sand wh" id="wehandle">
+  <div class="wrap">
+    <p class="label"><span lang="pt">Onde trabalho hoje</span><span lang="en">Where I work today</span></p>
+    <div class="wh-txt">
+      <h2><span lang="pt">Na wehandle, dirijo <em>IA e Produto.</em></span><span lang="en">At wehandle, I lead <em>AI and Product.</em></span></h2>
+      <p>
+        <span lang="pt">A wehandle é uma plataforma de gestão de terceiros que utiliza inteligência artificial. É onde ponho agentes em produção, em escala.</span>
+        <span lang="en">wehandle is a third-party management platform that uses artificial intelligence. It is where I put agents into production, at scale.</span>
+      </p>
+      <p>
+        <span lang="pt">Em setembro de 2025, a empresa levantou <b>R$ 36 milhões</b> em rodada liderada pela Canary.</span>
+        <span lang="en">In September 2025 the company raised <b>R$ 36 million</b> in a round led by Canary.</span>
+      </p>
+    </div>
+    <div>
+      <dl class="scale">
+        <div><dt><span lang="pt">fornecedores</span><span lang="en">suppliers</span></dt><dd><span lang="pt">60 mil<i>+</i></span><span lang="en">60k<i>+</i></span></dd></div>
+        <div><dt><span lang="pt">terceiros monitorados</span><span lang="en">third-party workers monitored</span></dt><dd><span lang="pt">400 mil<i>+</i></span><span lang="en">400k<i>+</i></span></dd></div>
+        <div><dt><span lang="pt">documentos validados com&nbsp;IA</span><span lang="en">documents validated with&nbsp;AI</span></dt><dd><span lang="pt">5 milhões<i>+</i></span><span lang="en">5 million<i>+</i></span></dd></div>
+        <div><dt><span lang="pt">tipos de documento validados automaticamente</span><span lang="en">document types validated automatically</span></dt><dd>1000<i>+</i></dd></div>
+      </dl>
+      <p class="srcs">
+        <span lang="pt">Números da empresa, publicados em <a class="lk" href="https://wehandle.com.br/" target="_blank" rel="noopener">wehandle.com.br ↗</a> Rodada noticiada pela <a class="lk" href="https://www.bloomberglinea.com.br/startups/wehandle-levanta-r-36-mi-para-gestao-de-terceiros-com-ia-e-mira-america-latina/" target="_blank" rel="noopener">Bloomberg Línea ↗</a></span>
+        <span lang="en">Company figures, published at <a class="lk" href="https://wehandle.com.br/" target="_blank" rel="noopener">wehandle.com.br ↗</a> Round reported by <a class="lk" href="https://www.bloomberglinea.com.br/startups/wehandle-levanta-r-36-mi-para-gestao-de-terceiros-com-ia-e-mira-america-latina/" target="_blank" rel="noopener">Bloomberg Línea ↗</a></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="stage" id="laboratorio">
+  <div class="wrap">
+
+    <div class="arch">
+      <p class="label"><span lang="pt">Laboratório pessoal · fora da wehandle</span><span lang="en">Personal lab · outside wehandle</span></p>
+      <h2>
+        <span lang="pt">Enquanto eu durmo, o trabalho <em>anda.</em></span>
+        <span lang="en">While I sleep, the work <em>keeps moving.</em></span>
+      </h2>
+      <p class="lede">
+        <span lang="pt">É do meu laboratório que sai o método: uma arquitetura pessoal de três peças que só funcionam juntas.</span>
+        <span lang="en">My lab is where the method comes from: a personal architecture of three parts that only work together.</span>
+      </p>
+
+    <div class="dialcol">
+      <figure class="piece">
+        <p class="sr">
+          <span lang="pt">Desenho: um mostrador de 24 horas. No centro, anéis que crescem representam a memória. Em volta, arcos em movimento são os agentes, ativos de dia e de noite. Na borda, só na metade do dia, marcas âmbar indicam as decisões de pessoas.</span>
+          <span lang="en">Drawing: a 24-hour dial. At the center, growing rings stand for the memory. Around it, moving arcs are the agents, active day and night. On the rim, only in the daytime half, amber marks show the decisions made by people.</span>
+        </p>
+        <svg class="dial" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="core-glow"><stop offset="0" stop-color="#F1E4C3" stop-opacity=".32"/><stop offset="1" stop-color="#F1E4C3" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g class="l l-day">
+            <path class="d-night" d="M-270 0A270 270 0 0 0 270 0Z"/>
+            <line class="d-horizon" x1="-296" x2="296"/>
+            <circle class="tk tk-q" r="286" pathLength="360" stroke-dasharray=".25 3.5" stroke-dashoffset=".125"/>
+            <circle class="tk tk-h" r="283" pathLength="360" stroke-dasharray=".5 14.5" stroke-dashoffset=".25"/>
+            <circle class="tk tk-m" r="280" pathLength="360" stroke-dasharray=".8 89.2" stroke-dashoffset=".4"/>
+            <g class="hrs"><text y="-250">12</text><text x="256" y="5">18</text><text y="259">00</text><text x="-256" y="5">06</text></g>
+          </g>
+          <g class="l l-ag">
+            <circle class="trk" r="236"/><circle class="trk" r="210"/><circle class="trk" r="184"/><circle class="trk" r="158"/><circle class="trk" r="132"/>
+            <g class="orb" style="--t:190s">
+              <circle class="arc" r="236" pathLength="360" stroke-dasharray="38 14 6 30 70 22 12 48 54 66" opacity=".55"/>
+              <g transform="rotate(294)"><line class="thr" x1="100" x2="229"/><circle class="msg" r="2.8" style="--r:229px;--d:9s"/><circle class="head" cx="236" r="4.6"/></g>
+            </g>
+            <g class="orb rev" style="--t:260s">
+              <circle class="arc" r="210" pathLength="360" stroke-dasharray="90 26 20 44 8 52 64 56" opacity=".9"/>
+              <g><line class="thr" x1="100" x2="203"/><circle class="msg out" r="2.8" style="--r:203px;--d:7s"/><circle class="head" cx="210" r="4.6"/></g>
+            </g>
+            <g class="orb" style="--t:160s">
+              <circle class="arc" r="184" pathLength="360" stroke-dasharray="24 36 110 30 14 46 60 40" opacity=".62"/>
+              <g transform="rotate(170)"><line class="thr" x1="100" x2="177"/><circle class="msg" r="2.8" style="--r:177px;--d:6s"/><circle class="head" cx="184" r="4.6"/></g>
+            </g>
+            <g class="orb rev" style="--t:320s">
+              <circle class="arc" r="158" pathLength="360" stroke-dasharray="130 50 30 34 46 70" opacity=".9"/>
+              <g transform="rotate(244)"><line class="thr" x1="100" x2="151"/><circle class="msg out" r="2.8" style="--r:151px;--d:8s"/><circle class="head" cx="158" r="4.6"/></g>
+            </g>
+            <g class="orb" style="--t:210s">
+              <circle class="arc" r="132" pathLength="360" stroke-dasharray="16 28 80 42 34 60 58 42" opacity=".68"/>
+              <g transform="rotate(124)"><line class="thr" x1="100" x2="125"/><circle class="msg" r="2.8" style="--r:125px;--d:5s"/><circle class="head" cx="132" r="4.6"/></g>
+            </g>
+          </g>
+          <g class="l l-mem">
+            <circle r="128" fill="url(#core-glow)"/>
+            <ellipse class="ring" rx="84" ry="82" transform="rotate(12)" stroke-width="1.6" opacity=".95"/>
+            <ellipse class="ring" rx="75" ry="73.5" transform="rotate(-30)" stroke-width="1" opacity=".7"/>
+            <ellipse class="ring" rx="67" ry="66" transform="rotate(48)" stroke-width="2.2" opacity=".85"/>
+            <ellipse class="ring" rx="58" ry="57" transform="rotate(5)" stroke-width="1" opacity=".6"/>
+            <ellipse class="ring" rx="50" ry="49" transform="rotate(-60)" stroke-width="1.4" opacity=".8"/>
+            <ellipse class="ring" rx="41" ry="40.5" transform="rotate(30)" stroke-width="1" opacity=".55"/>
+            <ellipse class="ring" rx="33" ry="32" transform="rotate(80)" stroke-width="1.8" opacity=".75"/>
+            <circle class="ring" r="24" stroke-width="1" opacity=".6"/>
+            <circle class="ring" r="15" stroke-width="1.4" opacity=".8"/>
+            <circle class="grow" r="93" pathLength="100" transform="rotate(-90)"/>
+            <circle class="seed" r="4.5"/>
+          </g>
+          <g class="l l-pp">
+            <g class="dec" transform="rotate(-52.5)"><line y1="-271" y2="-241"/><circle cy="-238" r="3.2"/><rect x="-7.5" y="-291.5" width="15" height="15" transform="rotate(45 0 -284)"/></g>
+            <g class="dec" transform="rotate(-15)"><line y1="-271" y2="-189"/><circle cy="-186" r="3.2"/><rect x="-7.5" y="-291.5" width="15" height="15" transform="rotate(45 0 -284)"/></g>
+            <g class="dec" transform="rotate(37.5)"><line y1="-271" y2="-215"/><circle cy="-212" r="3.2"/><rect x="-7.5" y="-291.5" width="15" height="15" transform="rotate(45 0 -284)"/></g>
+            <g class="dec" transform="rotate(82.5)"><line y1="-271" y2="-163"/><circle cy="-160" r="3.2"/><rect x="-7.5" y="-291.5" width="15" height="15" transform="rotate(45 0 -284)"/></g>
+          </g>
+          <g class="hand" id="hand"><circle class="halo" cy="-284" r="12"/><circle class="sun" cy="-284" r="6.5"/></g>
+        </svg>
+        <figcaption>
+          <p class="read">
+            <span lang="pt">Um dia, 24 horas. Os arcos são os agentes, o centro é a memória e os losangos são as decisões de gente.</span>
+            <span lang="en">One day, 24 hours. The arcs are the agents, the center is the memory and the diamonds are decisions made by people.</span>
+          </p>
+          <p class="live"><span class="dot" aria-hidden="true"></span>
+            <span lang="pt"><span class="clk" hidden><b data-clock>00:00</b> em Cabo Frio. </span>Os agentes estão trabalhando.</span>
+            <span lang="en"><span class="clk" hidden><b data-clock>00:00</b> in Cabo Frio. </span>The agents are at work.</span>
+          </p>
+          <ul class="key">
+            <li class="k-ag"><svg aria-hidden="true"><use href="#g-ag"/></svg><span lang="pt">Agentes</span><span lang="en">Agents</span></li>
+            <li class="k-mem"><svg aria-hidden="true"><use href="#g-mem"/></svg><span lang="pt">Memória</span><span lang="en">Memory</span></li>
+            <li class="k-pp"><svg aria-hidden="true"><use href="#g-pp"/></svg><span lang="pt">Pessoas</span><span lang="en">People</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </div>
+
+      <article class="beat" data-layer="ag">
+        <p class="label who"><svg aria-hidden="true"><use href="#g-ag"/></svg><span lang="pt">Agentes</span><span lang="en">Agents</span></p>
+        <h3><span lang="pt">Agentes que trabalham o dia inteiro.</span><span lang="en">Agents that work around the clock.</span></h3>
+        <p>
+          <span lang="pt">Constroem, conferem e mantêm o que está no ar. De madrugada também.</span>
+          <span lang="en">They build, check and maintain what is live. In the middle of the night too.</span>
+        </p>
+      </article>
+
+      <article class="beat" data-layer="mem">
+        <p class="label who"><svg aria-hidden="true"><use href="#g-mem"/></svg><span lang="pt">Memória · Second Brain</span><span lang="en">Memory · Second Brain</span></p>
+        <h3><span lang="pt">Uma memória que é minha.</span><span lang="en">A memory of my own.</span></h3>
+        <p>
+          <span lang="pt">O Second Brain guarda o que sei, o que decidi e o que cada trabalho ensinou. Os agentes consultam antes de agir e registram o que aprendem.</span>
+          <span lang="en">The Second Brain holds what I know, what I decided and what each job taught. Agents read it before acting and write down what they learn.</span>
+        </p>
+      </article>
+
+      <article class="beat" data-layer="pp">
+        <p class="label who"><svg aria-hidden="true"><use href="#g-pp"/></svg><span lang="pt">Pessoas</span><span lang="en">People</span></p>
+        <h3><span lang="pt">Gente decidindo o que importa.</span><span lang="en">People deciding what matters.</span></h3>
+        <p>
+          <span lang="pt">O que tem peso passa por uma pessoa. O agente executa. Quem responde pelo resultado tem nome.</span>
+          <span lang="en">Anything that carries weight goes through a person. The agent executes. Whoever answers for the result has a name.</span>
+        </p>
+      </article>
+
+      <div class="made" id="projetos">
+        <p class="label"><span lang="pt">Também sai do laboratório</span><span lang="en">Also out of the lab</span></p>
+        <!-- App de nota fiscal: linha descritiva sem nome por enquanto. Quando o nome novo sair, troque só esta linha. -->
+        <p class="app">
+          <span lang="pt">Um app de nota fiscal para escritórios de contabilidade, no ar, construído e mantido por agentes.</span>
+          <span lang="en">An invoicing app for accounting firms, live, built and maintained by agents.</span>
+        </p>
+        <p class="play">
+          <span lang="pt">E dois experimentos para brincar de empresa tocada por agentes:</span>
+          <span lang="en">And two experiments to play at companies run by agents:</span>
+        </p>
+        <ul>
+          <li><a class="lk" href="https://inkfy.tattoo" target="_blank" rel="noopener">Inkfy ↗</a> <span lang="pt">Um marketplace que liga clientes e tatuadores.</span><span lang="en">A marketplace that connects clients and tattoo artists.</span></li>
+          <li><a class="lk" href="https://tarozin.com" target="_blank" rel="noopener">Tarozin ↗</a> <span lang="pt">Tarot online. Em pausa, está voltando.</span><span lang="en">Online tarot. On pause, on its way back.</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="doors" id="caminhos">
+  <section class="door aij">
+    <p class="label"><span lang="pt">Para a sua empresa</span><span lang="en">For your company</span></p>
+    <h2><span lang="pt">Quer agentes trabalhando na sua operação?</span><span lang="en">Want agents working inside your operation?</span></h2>
+    <p>
+      <span lang="pt">Isso é com a <strong>AI Journey</strong>, a agência que implanta agentes na operação de empresas. Ela é independente da wehandle.</span>
+      <span lang="en">That is <strong>AI Journey</strong>, the agency that puts agents to work inside company operations. It is independent from wehandle.</span>
+    </p>
+    <a class="btn dark" href="https://aijourney.agency" target="_blank" rel="noopener">
+      <span lang="pt">Ir para aijourney.agency</span><span lang="en">Go to aijourney.agency</span> <i aria-hidden="true">↗</i>
+    </a>
+  </section>
+  <section class="door me">
+    <p class="label"><span lang="pt">Para o seu time</span><span lang="en">For your team</span></p>
+    <h2><span lang="pt">Quer aprender a trabalhar assim?</span><span lang="en">Want to learn to work this way?</span></h2>
+    <p>
+      <span lang="pt">Palestra, workshop e aconselhamento são comigo, de forma independente.</span>
+      <span lang="en">Talks, workshops and advisory are with me, independently.</span>
+    </p>
+    <a class="btn ghost" href="#servicos">
+      <span lang="pt">Ver serviços</span><span lang="en">See services</span> <i aria-hidden="true">↓</i>
+    </a>
+  </section>
+</div>
+
+<section class="sec day" id="servicos">
+  <div class="wrap">
+    <div class="head">
+      <p class="label"><span lang="pt">Comigo</span><span lang="en">With me</span></p>
+      <h2><span lang="pt">Três formas de <em>começar.</em></span><span lang="en">Three ways to <em>start.</em></span></h2>
+      <p><span lang="pt">Da mais leve à mais próxima. Presto estes serviços de forma independente, fora da minha atuação na wehandle.</span><span lang="en">From the lightest to the closest. I offer these services independently, outside my role at wehandle.</span></p>
+    </div>
+    <ul class="menu">
+      <li>
+        <div>
+          <p class="label"><span lang="pt">Para começar</span><span lang="en">To get started</span></p>
+          <h3><span lang="pt">Diagnóstico de maturidade agêntica</span><span lang="en">Agentic maturity assessment</span></h3>
+        </div>
+        <div>
+          <p class="what">
+            <span lang="pt">15 perguntas para situar seu time nos 8 Níveis e apontar o próximo passo que mais rende.</span>
+            <span lang="en">15 questions to place your team on the 8 Levels and point to the next step with the best return.</span>
+          </p>
+          <a class="lk" href="https://www.linkedin.com/in/marcelo-mendes-8baa6611a" target="_blank" rel="noopener"><span lang="pt">Pedir o diagnóstico →</span><span lang="en">Request the assessment →</span></a>
+        </div>
+        <div class="price">
+          <b class="free"><span lang="pt">Gratuito</span><span lang="en">Free</span></b>
+          <span><span lang="pt">Formulário em preparação. Por enquanto, peça direto a mim.</span><span lang="en">Form coming soon. For now, ask me directly.</span></span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <p class="label">Workshop</p>
+          <h3><span lang="pt">Engenharia Agêntica</span><span lang="en">Agentic Engineering</span></h3>
+        </div>
+        <div>
+          <p class="what">
+            <span lang="pt">Meio dia com o time de produto e tecnologia: os 8 Níveis, o fluxo agêntico e um plano de adoção para a realidade de vocês.</span>
+            <span lang="en">Half a day with your product and engineering team: the 8 Levels, the agentic flow and an adoption plan for your reality.</span>
+          </p>
+          <a class="lk" href="https://www.linkedin.com/in/marcelo-mendes-8baa6611a" target="_blank" rel="noopener"><span lang="pt">Agendar um workshop →</span><span lang="en">Book a workshop →</span></a>
+        </div>
+        <div class="price">
+          <b>R$ 8 mil <span class="sep">/</span> € 2k</b>
+          <span><span lang="pt">Meio dia. R$ 8 mil no Brasil, € 2 mil na Europa.</span><span lang="en">Half day. R$ 8,000 in Brazil, € 2,000 in Europe.</span></span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <p class="label"><span lang="pt">Recorrente</span><span lang="en">Ongoing</span></p>
+          <h3><span lang="pt">Aconselhamento</span><span lang="en">Advisory</span></h3>
+        </div>
+        <div>
+          <p class="what">
+            <span lang="pt">3 horas por semana ao lado da liderança: diagnóstico, prioridades, arquitetura de agentes e revisão do que vai para produção.</span>
+            <span lang="en">3 hours a week alongside leadership: assessment, priorities, agent architecture and review of what goes to production.</span>
+          </p>
+          <a class="lk" href="https://www.linkedin.com/in/marcelo-mendes-8baa6611a" target="_blank" rel="noopener"><span lang="pt">Conversar sobre aconselhamento →</span><span lang="en">Talk about advisory →</span></a>
+        </div>
+        <div class="price">
+          <b>R$ 7–9 mil <small>/<span lang="pt">mês</span><span lang="en">month</span></small></b>
+          <span><span lang="pt">3h por semana. Valor conforme o escopo.</span><span lang="en">3h per week. Price depends on scope.</span></span>
+        </div>
+      </li>
+    </ul>
+    <div class="after">
+      <p><span lang="pt">Quer uma palestra? <a class="lk" href="#palestras">São duas, logo abaixo ↓</a></span><span lang="en">Looking for a talk? <a class="lk" href="#palestras">There are two, right below ↓</a></span></p>
+      <p><span lang="pt">A wehandle não participa destes serviços nem da AI Journey.</span><span lang="en">wehandle takes no part in these services or in AI Journey.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sand path" id="palestras">
+  <div class="wrap">
+    <div class="head">
+      <p class="label"><span lang="pt">Palestras</span><span lang="en">Talks</span></p>
+      <h2><span lang="pt">Duas palestras. <em>Escolha a sua.</em></span><span lang="en">Two talks. <em>Pick yours.</em></span></h2>
+      <p><span lang="pt">Levo para evento, empresa ou time. Gravações em breve.</span><span lang="en">For events, companies or teams. Recordings coming soon.</span></p>
+    </div>
+    <div class="posters">
+      <article class="poster a">
+        <p class="label"><span lang="pt">Para saber onde o time está</span><span lang="en">To see where your team stands</span></p>
+        <svg class="stairs" viewBox="0 0 340 132" aria-hidden="true" focusable="false">
+          <g fill="#A9C6E3">
+            <rect x="0" y="118" width="32" height="14" opacity=".28"/>
+            <rect x="44" y="102" width="32" height="30" opacity=".36"/>
+            <rect x="88" y="86" width="32" height="46" opacity=".44"/>
+            <rect x="132" y="70" width="32" height="62" opacity=".52"/>
+            <rect x="176" y="54" width="32" height="78" opacity=".62"/>
+            <rect x="220" y="38" width="32" height="94" opacity=".72"/>
+            <rect x="264" y="22" width="32" height="110" opacity=".84"/>
+          </g>
+          <rect x="308" y="0" width="32" height="132" fill="#F2A31B"/>
+        </svg>
+        <p class="caps"><span><span lang="pt">uso pontual de IA</span><span lang="en">occasional AI use</span></span><span><span lang="pt">agentes com autonomia</span><span lang="en">agents with autonomy</span></span></p>
+        <h3><span lang="pt">8 Níveis de Engenharia Agêntica</span><span lang="en">8 Levels of Agentic Engineering</span></h3>
+        <p class="what">
+          <span lang="pt">Uma escala para o time saber onde está e qual é o próximo passo.</span>
+          <span lang="en">A scale that shows a team where it stands and what the next step is.</span>
+        </p>
+        <div class="foot">
+          <span>Tech Talk · Nutanix</span>
+          <span class="chip"><span lang="pt">Gravação em breve</span><span lang="en">Recording soon</span></span>
+          <a class="lk" href="https://marcelomar21.github.io/apresentacao-8-niveis-nutanix/" target="_blank" rel="noopener"><span lang="pt">Ver os slides ↗</span><span lang="en">See the slides ↗</span></a>
+        </div>
+      </article>
+      <span class="or" aria-hidden="true"><span lang="pt">ou</span><span lang="en">or</span></span>
+      <article class="poster b">
+        <p class="label"><span lang="pt">Para organizar o trabalho</span><span lang="en">To organize the work</span></p>
+        <svg class="flow" viewBox="0 0 340 40" aria-hidden="true" focusable="false">
+          <path d="M20 20H316" stroke="#0B1826" stroke-width="1.6" stroke-dasharray="3 7"/>
+          <circle cx="11" cy="20" r="9" fill="#FCFAF4" stroke="#0B1826" stroke-width="2"/>
+          <circle cx="98" cy="20" r="5" fill="#16314D"/><circle cx="168" cy="20" r="5" fill="#16314D"/><circle cx="238" cy="20" r="5" fill="#16314D"/>
+          <circle cx="326" cy="20" r="12" fill="#DE6420"/>
+        </svg>
+        <p class="caps"><span><span lang="pt">requisito</span><span lang="en">requirement</span></span><span><span lang="pt">produção</span><span lang="en">production</span></span></p>
+        <h3><span lang="pt">Desenvolvimento com agentes, do requisito à produção</span><span lang="en">Building with agents, from requirement to production</span></h3>
+        <p class="what">
+          <span lang="pt">Como organizar o desenvolvimento quando agentes escrevem o código.</span>
+          <span lang="en">How to organize development when agents write the code.</span>
+        </p>
+        <div class="foot">
+          <span>Meetup IA · Unicamp</span>
+          <span class="chip"><span lang="pt">Gravação em breve</span><span lang="en">Recording soon</span></span>
+        </div>
+      </article>
+    </div>
+    <p class="invite">
+      <a class="btn dark" href="https://www.linkedin.com/in/marcelo-mendes-8baa6611a" target="_blank" rel="noopener"><span lang="pt">Levar uma palestra ao seu evento</span><span lang="en">Bring a talk to your event</span> <i aria-hidden="true">→</i></a>
+    </p>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <p class="label"><span lang="pt">Contato</span><span lang="en">Contact</span></p>
+    <h2>
+      <span lang="pt">Conte o contexto do seu time. <em>Eu respondo com o próximo passo.</em></span>
+      <span lang="en">Tell me your team's context. <em>I'll reply with the next step.</em></span>
+    </h2>
+    <p class="sub">
+      <span lang="pt">Workshop, aconselhamento, palestra ou o diagnóstico gratuito.</span>
+      <span lang="en">Workshop, advisory, a talk or the free assessment.</span>
+    </p>
+    <div class="cta">
+      <a class="btn sun" href="https://www.linkedin.com/in/marcelo-mendes-8baa6611a" target="_blank" rel="noopener me">
+        <span lang="pt">Fale comigo no LinkedIn</span><span lang="en">Message me on LinkedIn</span> <i aria-hidden="true">→</i>
+      </a>
+      <a class="btn ghost" href="https://x.com/MarcelooMendes" target="_blank" rel="noopener me">
+        <span lang="pt">Ou no X</span><span lang="en">Or on X</span>
+      </a>
+    </div>
+    <p class="aij-line">
+      <span lang="pt">Implantação na sua empresa? Fale com a <a class="lk" href="https://aijourney.agency" target="_blank" rel="noopener">AI Journey ↗</a></span>
+      <span lang="en">Implementation in your company? Talk to <a class="lk" href="https://aijourney.agency" target="_blank" rel="noopener">AI Journey ↗</a></span>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Marcelo Mendes · Cabo Frio, RJ, <span lang="pt">Brasil</span><span lang="en">Brazil</span></span>
+    <nav aria-label="Links">
+      <a class="out" href="https://aijourney.agency" target="_blank" rel="noopener">AI Journey ↗</a>
+      <a href="https://www.linkedin.com/in/marcelo-mendes-8baa6611a" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="https://github.com/marcelomar21" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://x.com/MarcelooMendes" target="_blank" rel="noopener me">X</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btns=document.querySelectorAll('.langs button');
+  var titles={pt:'Marcelo Mendes · Agentes de IA em produção',en:'Marcelo Mendes · AI agents in production'};
+  function set(l,save){
+    root.dataset.lang=l;root.lang=l==='pt'?'pt-BR':'en';document.title=titles[l];
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
+    if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+  }
+  var q=new URLSearchParams(location.search).get('lang'),s=null;
+  try{s=localStorage.getItem('lang')}catch(e){}
+  var l=q||s||((navigator.language||'pt').toLowerCase().indexOf('pt')===0?'pt':'en');
+  set(l==='en'?'en':'pt',false);
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set,true)})});
+
+  /* hora em Cabo Frio: move o marcador do mostrador e preenche a legenda */
+  var hand=document.getElementById('hand'),clocks=document.querySelectorAll('[data-clock]'),fmt=null;
+  try{fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}catch(e){}
+  function tick(){
+    var p=fmt.format(new Date()).split(':'),h=(+p[0])%24,m=+p[1];
+    if(isNaN(h)||isNaN(m))return;
+    clocks.forEach(function(c){c.textContent=p[0]+':'+p[1]});
+    hand.setAttribute('transform','rotate('+((h+m/60-12)*15)+')');
+    if(!root.classList.contains('has-clock')){
+      root.classList.add('has-clock');
+      document.querySelectorAll('.clk').forEach(function(c){c.hidden=false});
+    }
+  }
+  if(fmt&&hand){tick();setInterval(tick,30000)}
+
+  /* cada trecho da arquitetura acende a sua camada no mostrador */
+  var stage=document.querySelector('.stage'),beats=document.querySelectorAll('.beat');
+  if(stage&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)});
+      var on=document.querySelector('.beat.on');
+      if(on){stage.dataset.focus=on.dataset.layer}else{delete stage.dataset.focus}
+    },{rootMargin:'-42% 0px -42% 0px'});
+    beats.forEach(function(b){io.observe(b)});
+  }
+})();
+</script>
+</body>
+</html>
